@@ -1,0 +1,31 @@
+@model Cadastro.ViewModels.ProductViewModel
+
+@{
+    ViewData["Title"] = "Detalhes do Produto";
+    var clients = ViewBag.Clients as List<Cadastro.ViewModels.ClientViewModel>;
+    bool clientIsInactive = ViewBag.ClientIsInactive ?? false;
+    string clientName = ViewBag.ClientName ?? "";
+}
+
+<h2>Detalhes do Produto</h2>
+
+<div>
+    <h4>Produto</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Cliente</dt>
+        <dd class="col-sm-10">@Model.ClientName</dd>
+
+        <dt class="col-sm-2">Nome</dt>
+        <dd class="col-sm-10">@Model.Name</dd>
+
+        <dt class="col-sm-2">Valor</dt>
+        <dd class="col-sm-10">@Model.Value.ToString("C")</dd>
+
+        <dt class="col-sm-2">Disponível</dt>
+        <dd class="col-sm-10">@(@Model.Available ? "Sim" : "Não")</dd>
+    </dl>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+<a asp-action="Index" class="btn btn-secondary">Voltar</a>

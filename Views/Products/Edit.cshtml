@@ -1,0 +1,60 @@
+@model Cadastro.ViewModels.ProductViewModel
+@{
+    ViewData["Title"] = "Editar Produto";
+    var clients = ViewBag.Clients as List<Cadastro.ViewModels.ClientViewModel>;
+    bool clientIsInactive = ViewBag.ClientIsInactive ?? false;
+    string clientName = ViewBag.ClientName ?? "";
+}
+
+<h2>Editar Produto</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="ClientId">Cliente</label>
+
+        @if (clientIsInactive)
+        {
+            <div class="alert alert-warning p-2">
+                O cliente <strong>@clientName</strong> está inativo e não pode ser alterado.
+            </div>
+            <input type="hidden" asp-for="ClientId" />
+            <input type="text" class="form-control" value="@clientName" disabled />
+        }
+        else
+        {
+            <select asp-for="ClientId" class="form-control" required>
+                <option value="">Selecione o cliente</option>
+                @foreach (var client in clients)
+                {
+                    if (client.Id == Model.ClientId)
+                    {
+                        <option value="@client.Id" selected>@client.Name @client.LastName</option>
+                    }
+                    else
+                    {
+                        <option value="@client.Id">@client.Name @client.LastName</option>
+                    }
+                }
+
+            </select>
+        }
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Value"></label>
+        <input asp-for="Value" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary mb-3">Salvar Alterações</button>
+
+    <div>
+        <a asp-action="Index">Voltar</a>
+    </div>
+</form>

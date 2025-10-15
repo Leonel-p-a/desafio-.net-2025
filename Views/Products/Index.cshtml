@@ -1,0 +1,39 @@
+@model IEnumerable<Cadastro.ViewModels.ProductViewModel>
+
+@{
+    ViewData["Title"] = "Produtos";
+}
+
+<h1>Produtos</h1>
+
+<p>
+    <a asp-action="Create">Novo Produto</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Produto</th>
+            <th>Valor</th>
+            <th>Disponível</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model)
+        {
+            <tr>
+                <td>@product.ClientName</td>
+                <td>@product.Name</td>
+                <td>@product.Value.ToString("C")</td>
+                <td>@(product.Available ? "Sim" : "Não")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@product.Id">Editar</a> |
+                    <a asp-action="Details" asp-route-id="@product.Id">Detalhes</a> |
+                    <a asp-action="Delete" asp-route-id="@product.Id">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
